@@ -1,6 +1,3 @@
 # Documentación
 
-Este directorio contiene material de referencia y documentos asociados al TFM.
-
-- [Memoria del TFM](memoria_TFM.pdf) – descripción completa del proyecto.
-- Documentación adicional y reportes se añadirán aquí.
+Material de referencia del proyecto. Los resultados están en el [README principal](../README.md).
