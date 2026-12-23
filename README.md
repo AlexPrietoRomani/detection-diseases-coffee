@@ -1,74 +1,56 @@
-# Detección de Enfermedades en Plantas de Café
+# Detección de enfermedades en hojas de café
 
-Este Trabajo Fin de Máster (TFM) utiliza imágenes capturadas por **drones** para detectar enfermedades en hojas de café y así habilitar aplicaciones focalizadas de insecticidas y fungicidas. El sistema se basa en técnicas de **Deep Learning** que permiten identificar rápidamente la condición de las plantas a partir de fotografías.
+Comparación de cuatro modelos YOLO ajustados para detectar enfermedades, plagas y deficiencias nutricionales en hojas de café. La pregunta es práctica: ¿qué modelo es lo bastante ligero para usarse en campo y sigue siendo preciso?
 
-Como punto de partida se realiza un *fine tuning* de YOLO para reentrenar el modelo y clasificar imágenes o video con el fin de detectar enfermedades en café.
+Proyecto académico desarrollado durante el Máster en Big Data y Ciencia de Datos de la VIU.
 
-## 📂 Estructura del Proyecto
+## Resultados
+
+El modelo más pequeño, **YOLO11n**, iguala a los grandes: mAP50 de 0,970 con 2,6 millones de parámetros.
+
+| Modelo | Precisión | Recall | mAP50 | mAP50-95 | Parámetros (M) | CPU con ONNX (ms) |
+|---|---|---|---|---|---|---|
+| **YOLO11n** | 0,924 | 0,936 | **0,970** | 0,911 | 2,58 | **22,3** |
+| YOLO12n | 0,912 | 0,956 | 0,968 | 0,911 | 2,56 | 25,3 |
+| YOLO11s | 0,916 | 0,930 | 0,965 | 0,908 | 9,42 | 52,6 |
+| YOLO12s | 0,937 | 0,923 | 0,968 | 0,910 | 9,24 | 63,2 |
+
+Métricas sobre el conjunto de validación (1.876 imágenes), con imágenes de 640 px y 50 épocas. Los datos completos están en [`comparacion_modelos.csv`](comparacion_modelos.csv).
+
+## Datos
+
+Se combinaron conjuntos públicos de imágenes etiquetadas, con 13 clases:
+
+- **Enfermedades y plagas:** cercospora, phoma, roya y minador
+- **Hoja sana**
+- **Deficiencias:** boro, calcio, fósforo, hierro, magnesio, manganeso, potasio y nitrógeno
+
+El aumento de datos para equilibrar las clases se aplicó solo al conjunto de entrenamiento. Las imágenes no están incluidas en el repositorio.
+
+## Estructura
 
 ```plaintext
-notebooks/           # Jupyter Notebooks de experimentación y modelado
-data/
-└── raw/
-    ├── created/     # Datos capturados con drones
-    └── online/      # Datos provenientes de fuentes externas
-models/
-└── base/            # Modelos pre-entrenados
-└── fine_tuned/      # Modelos ajustados con nuestros datos
-outputs/             # Resultados, métricas y artefactos generados
-src/                 # Scripts de entrenamiento e inferencia
-docs/                # Memoria del TFM y documentación adicional
-requirements.txt     # Librerías necesarias
-.gitignore           # Archivos ignorados por Git
-README.md            # Documentación general
+notebooks/Modelos.ipynb    # Preparación de datos, entrenamiento y comparación
+notebooks/Modelo2.ipynb    # Experimentos adicionales
+comparacion_modelos.csv    # Métricas de los cuatro modelos
+requirements.txt           # Dependencias
 ```
 
-## 🎯 Objetivo
+## Cómo usarlo
 
-Detectar enfermedades en hojas de café utilizando técnicas de aprendizaje automático, clasificando las imágenes en distintas categorías de salud o enfermedad.
+```bash
+git clone https://github.com/AlexPrietoRomani/detection-diseases-coffee.git
+cd detection-diseases-coffee
+pip install -r requirements.txt
+```
 
-## 🛠 Tecnologías Utilizadas
+Abre `notebooks/Modelos.ipynb` y cambia las rutas de los datos por las tuyas antes de ejecutarlo.
 
-- Python 3
+## Limitaciones
 
-- TensorFlow / Keras (posiblemente si usaste redes neuronales)
+- Las métricas son de validación; falta evaluarlo con fotos propias tomadas en campo.
+- El tiempo de inferencia se midió en CPU de escritorio, no en un celular.
 
-- Scikit-learn
+## Licencia
 
-- Pandas
-
-- NumPy
-
-- Matplotlib
-
-- OpenCV (para procesamiento de imágenes)
-
-## 🚀 Cómo Usar
-
-1. Clona el repositorio.
-2. Crea un entorno virtual (opcional pero recomendado).
-3. Instala las dependencias desde `requirements.txt`.
-4. Prepara los datos siguiendo las instrucciones en [`data/README.md`](data/README.md).
-5. Entrena un modelo ejecutando `python notebooks/Modelos.ipynb` o los scripts ubicados en `src/`.
-6. Realiza inferencias sobre nuevas imágenes mediante los scripts de `src/` o adaptando el notebook anterior.
-
-> La memoria del TFM y documentación adicional se encuentran en el directorio [`docs/`](docs/).
-
-## 📈 Resultados
-
-Se compararon distintos modelos de clasificación evaluando métricas como:
-
-- Precisión (Accuracy)
-
-- Matriz de confusión
-
-- Reportes de clasificación
-
-El mejor modelo es exportado para su uso posterior en producción.
-
-## 📜 Licencia
-
-Este proyecto está bajo la licencia MIT. Consulta el archivo LICENSE para más detalles.
-
-
-¡Si encuentras útil este proyecto, no olvides dejar una estrella ⭐️ y contribuir!
+MIT.
